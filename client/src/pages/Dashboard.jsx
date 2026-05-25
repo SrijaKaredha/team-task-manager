@@ -1,47 +1,64 @@
+import { useState } from "react";
+
 function Dashboard() {
+  const [task, setTask] = useState("");
+  const [tasks, setTasks] = useState([]);
+
+  const addTask = () => {
+    if (task.trim() === "") return;
+
+    setTasks([...tasks, task]);
+    setTask("");
+    alert("Task Added Successfully");
+  };
+
   return (
-    <div className="p-8 bg-gray-100 min-h-screen">
+    <div style={{ padding: "30px" }}>
+      <h1>Dashboard</h1>
 
-      <h1 className="text-4xl font-bold mb-8">
-        Dashboard
-      </h1>
+      <div style={{ marginTop: "20px" }}>
+        <input
+          type="text"
+          placeholder="Enter Task"
+          value={task}
+          onChange={(e) => setTask(e.target.value)}
+          style={{
+            padding: "10px",
+            width: "250px",
+            marginRight: "10px"
+          }}
+        />
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-        <div className="bg-white p-6 rounded-xl shadow-lg">
-          <h2 className="text-2xl font-bold">
-            Total Tasks
-          </h2>
-
-          <p className="text-4xl mt-4 text-blue-500">
-            12
-          </p>
-        </div>
-
-        <div className="bg-white p-6 rounded-xl shadow-lg">
-          <h2 className="text-2xl font-bold">
-            Completed
-          </h2>
-
-          <p className="text-4xl mt-4 text-green-500">
-            8
-          </p>
-        </div>
-
-        <div className="bg-white p-6 rounded-xl shadow-lg">
-          <h2 className="text-2xl font-bold">
-            Pending
-          </h2>
-
-          <p className="text-4xl mt-4 text-red-500">
-            4
-          </p>
-        </div>
-
+        <button
+          onClick={addTask}
+          style={{
+            padding: "10px 20px",
+            background: "green",
+            color: "white",
+            border: "none"
+          }}
+        >
+          Add Task
+        </button>
       </div>
 
+      <h2 style={{ marginTop: "30px" }}>Task List</h2>
+
+      {tasks.map((item, index) => (
+        <div
+          key={index}
+          style={{
+            background: "white",
+            padding: "10px",
+            marginTop: "10px",
+            borderRadius: "8px"
+          }}
+        >
+          {item}
+        </div>
+      ))}
     </div>
-  )
+  );
 }
 
-export default Dashboard
+export default Dashboard;
